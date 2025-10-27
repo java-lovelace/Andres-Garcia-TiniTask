@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Search task by ID</title>
+</head>
+<body>
+<div th:replace="fragments/menu :: nav"></div>
+    <h1>Search task</h1>
+    <form th:action="@{/tasks/search/result}" method="get">
+        <label for="taskId">Task ID:</label>
+        <input type="number" id="taskId" name="id" required>
+        <button type="submit">Search</button>
+    </form>
+    <p><a th:href="@{/tasks}">Return to List</a></p>
+</body>
+</html>

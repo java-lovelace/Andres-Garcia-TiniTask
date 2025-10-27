@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit task</title>
+</head>
+<body>
+<div th:replace="fragments/menu :: nav"></div>
+    <h1>Edit task by ID: <span th:text="${task.id}"></span></h1>
+    <form th:action="@{/tasks/edit/{id}(id=${task.id})}" th:object="${task}" method="post">
+        <input type="hidden" th:field="*{id}" />
+        <div>
+            <label for="description">Description</label>
+            <input type="text" id="description" th:field="*{description}" required />
+        </div>
+        <div>
+            <label for="completed">Completed: </label>
+            <input type="text" id="completed" th:field="*{completed}" />
+        </div>
+        <div>
+            <button type="submit">Save changes</button>
+            <a th:href="@{/tasks}">Cancel</a>
+        </div>
+    </form>
+</body>
+</html>

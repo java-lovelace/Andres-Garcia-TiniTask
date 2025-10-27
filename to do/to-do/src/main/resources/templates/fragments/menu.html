@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+    <body>
+        <div th:fragment="nav">
+            <nav style="margin-bottom: 20px;">
+                <a th:href="@{/tasks}">[ List Tasks ]</a>
+                &nbsp;|&nbsp;
+                <a th:href="@{/tasks/new}">[ Add Task ]</a>
+                &nbsp;|&nbsp;
+                <a th:href="@{/tasks/search}">[ Search by ID ]</a>
+                &nbsp;|&nbsp;
+            </nav>
+        <hr/>
+        </div>
+    </body>
+</html>

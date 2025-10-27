@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Create task</title>
+</head>
+<body>
+<div th:replace="fragments/menu :: nav"></div>
+    <h1>Create new task</h1>
+    <form th:action="@{/tasks}" th:object="${task}" method="post">
+        <label for="description">Description:</label>
+        <input type="text" id="description" th:field="*{description}" required />
+        <br/>
+        <label for="completed">Completed:</label>
+        <input type="checkbox" id="completed" th:field="*{completed}" />
+        <br/>
+        <button type="submit">Create Task</button>
+        <a th:href="@{/tasks}">Cancel</a>
+    </form>
+</body>
+</html>
